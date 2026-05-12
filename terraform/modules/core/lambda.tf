@@ -18,7 +18,7 @@ data "aws_caller_identity" "current" {}
 # is what triggers Terraform to redeploy the function on next apply.
 data "archive_file" "lambda_zip" {
   type        = "zip"
-  source_dir  = "${path.module}/../lambda_fn/build"
+  source_dir  = "${path.module}/../../../lambda_fn/build"
   output_path = "${path.module}/lambda.zip"
 }
 

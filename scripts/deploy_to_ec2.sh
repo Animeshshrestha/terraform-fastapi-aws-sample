@@ -1,14 +1,14 @@
 #!/bin/bash
 set -e
 
-# Change to terraform directory to get outputs
-cd terraform
+# Change to terraform prod directory to get outputs
+cd terraform/environments/prod
 EC2_IP=$(terraform output -raw ec2_public_ip)
 KEY_PATH=$(terraform output -raw ec2_private_key_path)
 S3_BUCKET=$(terraform output -raw s3_bucket_name)
 DYNAMODB_TABLE=$(terraform output -raw dynamo_db_table)
 AWS_REGION=$(terraform output -raw aws_region)
-cd ..
+cd ../../..
 
 # Extract just the filename because the relative path from terraform output is wrong from the root dir
 KEY_PATH=$(basename "$KEY_PATH")

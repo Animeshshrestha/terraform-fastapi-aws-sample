@@ -14,3 +14,6 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
+
+# Lambda deployment packages
+*.zip

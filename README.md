@@ -8,9 +8,10 @@ This project demonstrates how to dockerize a FastAPI application and deploy it t
    - Packaged the FastAPI application using `uv` for fast dependency management.
    - Containerized the app using a lightweight `python:3.13-slim` base image.
 2. **Infrastructure as Code (Terraform)**:
-   - Configured S3 buckets with event notifications and a DynamoDB table.
+   - **Modular Architecture**: Split infrastructure into `core` (S3, DynamoDB, Lambda) and `compute` (EC2, Security Groups) modules.
+   - **Multiple Environments**: Provides `environments/local` (for testing FastAPI locally with real AWS backend services) and `environments/prod` (for deploying the full stack to an EC2 instance).
    - Set up an AWS Lambda thumbnail generation worker triggered by S3 uploads.
-   - Provisioned an EC2 Free Tier instance (`t2.micro` running Amazon Linux 2023) to host the FastAPI application.
+   - Provisioned an EC2 Free Tier instance (`t2.micro` running Amazon Linux 2023) to host the FastAPI application in production.
    - Created IAM roles and instance profiles to give EC2 and Lambda secure access to S3 and DynamoDB without hardcoded credentials.
    - Automatically generated SSH Keys for EC2 access.
 3. **Deployment Automation**: 
@@ -26,13 +27,18 @@ This project demonstrates how to dockerize a FastAPI application and deploy it t
 3. **Bash** environment to run the deployment scripts.
 
 ### 1. Provision Infrastructure
-First, deploy the AWS infrastructure. This will provision the EC2 instance, S3 bucket, DynamoDB table, Lambda function, and generate an SSH key locally.
+Deploy the AWS infrastructure by navigating to the appropriate environment (`local` or `prod`). 
+
+**For a full production deployment to EC2:**
+This will provision the EC2 instance, S3 bucket, DynamoDB table, Lambda function, and generate an SSH key locally.
 ```bash
-cd terraform
+cd terraform/environments/prod
 terraform init
 terraform apply -auto-approve
-cd ..
+cd ../../..
 ```
+
+*(Note: If you only want to develop locally, use `cd terraform/environments/local` instead to avoid provisioning an EC2 server).*
 
 ### 2. Deploy the Application
 Run the deployment script. It will automatically fetch the EC2 IP and required environment variables from Terraform, bundle the code, copy it to the EC2 server, build the Docker image remotely, and run it.
