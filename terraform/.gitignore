@@ -1,0 +1,16 @@
+# Local state (single-user, never commit)
+*.tfstate
+*.tfstate.*
+
+# Local plan files, crash dumps
+*.tfplan
+crash.log
+crash.*.log
+
+# Plugin cache
+.terraform/
+
+# Variable overrides (may contain secrets)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example

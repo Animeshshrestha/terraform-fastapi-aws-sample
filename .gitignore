@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+venv/
+.env
+# Lambda build output
+lambda_fn/build/
+
+# Secrets and archives
+*.pem
+*.tar.gz
+*.tfstate
+*.tfstate.*
